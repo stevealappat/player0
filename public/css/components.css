@@ -1,0 +1,534 @@
+/* Reusable Components, Modals & Dropdowns — Neo-Brutalism */
+
+/* ========== Buttons ========== */
+.btn-primary,
+.btn-secondary {
+  padding: 10px 20px;
+  border: 2px solid #121212;
+  border-radius: 0;
+  font-size: 13px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  position: relative;
+  min-height: var(--control-height-sm);
+  transition: transform var(--dur-1), box-shadow var(--dur-1), background var(--dur-1);
+}
+
+.btn-primary {
+  background: var(--btn-primary-bg);
+  color: #121212;
+  box-shadow: var(--shadow-1);
+}
+
+.btn-primary:hover {
+  background: var(--btn-primary-hover-bg);
+  box-shadow: var(--shadow-2);
+  transform: translate(-2px, -2px);
+}
+
+.btn-primary:active {
+  transform: translate(2px, 2px);
+  box-shadow: none;
+}
+
+.btn-secondary {
+  background: #ffffff;
+  color: #121212;
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-secondary:hover {
+  background: var(--bg-dark);
+  box-shadow: var(--shadow-1);
+  transform: translate(-1px, -1px);
+}
+
+.btn-secondary:active {
+  transform: translate(1px, 1px);
+  box-shadow: none;
+}
+
+.icon-button,
+.search-button {
+  padding: 8px 12px;
+  background: #ffffff;
+  border: 2px solid #121212;
+  border-radius: 0;
+  color: #121212;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 900;
+  box-shadow: var(--shadow-sm);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 40px;
+  min-height: 40px;
+  transition: transform var(--dur-1), box-shadow var(--dur-1), background var(--dur-1);
+}
+
+.icon-button .material-symbols-rounded,
+.search-button .material-symbols-rounded {
+  font-size: 20px;
+  line-height: 1;
+}
+
+.icon-button:hover,
+.search-button:hover {
+  background: var(--primary);
+  transform: translate(-1px, -1px);
+  box-shadow: var(--shadow-1);
+}
+
+.icon-button:active,
+.search-button:active {
+  transform: translate(1px, 1px);
+  box-shadow: none;
+}
+
+.icon-button.active {
+  background: var(--accent-cyan);
+  box-shadow: var(--shadow-1);
+}
+
+/* Modal */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(18, 18, 18, 0.65);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10002;
+}
+
+.modal-content {
+  background: #ffffff;
+  border: 3px solid #121212;
+  border-radius: 0;
+  width: 90%;
+  max-width: 520px;
+  max-height: min(85vh, 85dvh);
+  box-shadow: var(--shadow-3);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.modal-content.shortcuts-modal {
+  max-width: 620px;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  background: var(--primary);
+  border-bottom: 3px solid #121212;
+}
+
+.modal-header h3 {
+  font-size: 18px;
+  font-weight: 900;
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.modal-close {
+  background: #ffffff;
+  border: 2px solid #121212;
+  box-shadow: var(--shadow-sm);
+  cursor: pointer;
+  width: 32px;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  transition: transform var(--dur-1), box-shadow var(--dur-1);
+}
+
+.modal-close:hover {
+  background: var(--accent);
+  color: #ffffff;
+  transform: translate(-1px, -1px);
+}
+
+.modal-body {
+  padding: 20px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.modal-body label {
+  font-size: 12px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #121212;
+}
+
+.modal-body input,
+.modal-body textarea,
+.modal-body select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 2px solid #121212;
+  box-shadow: var(--shadow-sm);
+  background: #ffffff;
+  font-size: 14px;
+  font-family: var(--font-sans);
+  font-weight: 600;
+}
+
+.modal-body input:focus,
+.modal-body textarea:focus,
+.modal-body select:focus {
+  outline: none;
+  box-shadow: var(--shadow-1);
+}
+
+.modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 14px 20px;
+  background: var(--bg-dark);
+  border-top: 3px solid #121212;
+}
+
+/* Keyboard Shortcuts Modal Styling — Neo-Brutalism */
+.shortcuts-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 12px;
+}
+
+.shortcut-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  background: var(--bg-dark);
+  border: 2px solid #121212;
+  box-shadow: 2px 2px 0px #121212;
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.shortcut-item code {
+  display: inline-block;
+  padding: 4px 8px;
+  background: var(--primary);
+  border: 2px solid #121212;
+  box-shadow: 1px 1px 0px #121212;
+  color: #121212;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.shortcut-desc {
+  flex: 1;
+}
+
+body.dark-mode .shortcut-item {
+  background: #242424;
+  border-color: #f5f5f5;
+  box-shadow: 2px 2px 0px #f5f5f5;
+}
+
+body.dark-mode .shortcut-item code {
+  background: var(--primary);
+  color: #121212;
+  border-color: #f5f5f5;
+  box-shadow: 1px 1px 0px #f5f5f5;
+}
+
+/* ============================================
+   Overlays (context menu + toasts)
+   ============================================ */
+.context-menu-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.2);
+  z-index: 9999;
+}
+
+.context-menu {
+  position: fixed;
+  z-index: 10000;
+  min-width: 200px;
+  max-width: 280px;
+  background: #ffffff;
+  border: 3px solid #121212;
+  box-shadow: var(--shadow-2);
+  padding: 4px 0;
+}
+
+.context-menu-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  font-size: 13px;
+  font-weight: 800;
+  color: #121212;
+  cursor: pointer;
+  border: none;
+  background: none;
+  width: 100%;
+  text-align: left;
+  transition: background var(--dur-1);
+}
+
+.context-menu-item:hover {
+  background: var(--primary);
+}
+
+.context-menu-separator {
+  height: 2px;
+  background: #121212;
+  margin: 4px 0;
+}
+
+/* Toasts */
+.toast-container {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 10001;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  pointer-events: none;
+  max-width: 90vw;
+}
+
+.toast {
+  background: #ffffff;
+  border: 3px solid #121212;
+  padding: 12px 18px;
+  font-size: 13px;
+  font-weight: 800;
+  color: #121212;
+  box-shadow: var(--shadow-2);
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.toast-success {
+  background: var(--accent-green);
+}
+
+.toast-error {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+/* Select Dropdown Triggers */
+.select-dropdown-trigger {
+  padding: 8px 14px;
+  height: 40px;
+  border: 2px solid #121212;
+  border-radius: 0;
+  background: #ffffff;
+  box-shadow: var(--shadow-sm);
+  color: #121212;
+  font-weight: 800;
+  font-size: 13px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 160px;
+}
+
+.select-dropdown-trigger::after {
+  content: '▼';
+  font-size: 10px;
+}
+
+.select-dropdown-trigger:hover {
+  background: var(--primary);
+  box-shadow: var(--shadow-1);
+}
+
+.select-dropdown-trigger:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+body.dark-mode .select-dropdown-trigger {
+  background: #242424;
+  color: #f5f5f5;
+  border-color: #f5f5f5;
+  box-shadow: 2px 2px 0px #f5f5f5;
+}
+
+body.dark-mode .select-dropdown-trigger:hover {
+  background: var(--primary);
+  color: #121212;
+}
+
+/* ============================================
+   Dropdowns
+   ============================================ */
+.dropdown {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.dropdown-trigger {
+  padding: 0 14px;
+  height: 38px;
+  border: 2px solid #121212;
+  border-radius: 0;
+  background: #ffffff;
+  box-shadow: var(--shadow-sm);
+  color: #121212;
+  font-weight: 800;
+  font-size: 13px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform var(--dur-1), box-shadow var(--dur-1);
+}
+
+.dropdown-trigger:hover {
+  background: var(--primary);
+  transform: translate(-1px, -1px);
+  box-shadow: var(--shadow-1);
+}
+
+.dropdown-menu {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  min-width: 180px;
+  padding: 4px;
+  background: #ffffff;
+  border: 3px solid #121212;
+  box-shadow: var(--shadow-2);
+  z-index: 900;
+  display: none;
+}
+
+.dropdown.is-open .dropdown-menu {
+  display: block;
+}
+
+.dropdown-menu.is-fixed {
+  position: fixed;
+  right: auto;
+  z-index: 9999;
+}
+
+.dropdown-item {
+  width: 100%;
+  text-align: left;
+  height: 36px;
+  padding: 0 12px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #121212;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: background var(--dur-1);
+}
+
+.dropdown-item:hover,
+.dropdown-item:focus {
+  outline: none;
+  background: var(--primary);
+  border-color: #121212;
+}
+
+.dropdown-item.is-selected {
+  background: var(--accent-cyan);
+  border-color: #121212;
+}
+
+.dropdown-item.is-selected::after {
+  content: '✓';
+  margin-left: auto;
+  font-weight: 900;
+}
+
+.dropdown-item.is-danger {
+  color: #121212;
+}
+
+.dropdown-item.is-danger:hover {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+.dropdown-sep {
+  height: 2px;
+  margin: 4px 0;
+  background: #121212;
+}
+
+.dropdown-trigger.is-compact {
+  height: 32px;
+  min-width: 32px;
+  padding: 0 6px;
+  border: 2px solid transparent;
+  background: transparent;
+  box-shadow: none;
+}
+
+.dropdown-trigger.is-compact:hover {
+  background: #ffffff;
+  border-color: #121212;
+  box-shadow: var(--shadow-sm);
+}
+
+.dropdown-trigger.is-compact svg {
+  fill: #121212;
+}
+
+/* Reset buttons inside dropdown menus */
+.dropdown-menu .dropdown-item.add-to-playlist-btn,
+.dropdown-menu .dropdown-item.remove-from-playlist-btn {
+  opacity: 1;
+  height: 36px;
+  padding: 0 12px;
+  border: 1px solid transparent;
+  background: transparent;
+  box-shadow: none;
+  transform: none;
+}
+
+.dropdown-menu .dropdown-item.add-to-playlist-btn:hover {
+  background: var(--primary);
+  border-color: #121212;
+}
+
+.dropdown-menu .dropdown-item.remove-from-playlist-btn:hover {
+  background: var(--accent);
+  color: #ffffff;
+  border-color: #121212;
+}

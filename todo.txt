@@ -1,0 +1,34 @@
+# Player0 To-Do List
+
+## Bugs and Tweaks
+
+1. [x] Keep lyrics auto-scroll contained within the lyrics component, without scrolling the entire page.
+2. [~] Implement dynamic colors.
+3. [x] Correct the album count display size in the statistics view.
+4. [x] Fix the "Now Playing" header layout.
+5. [x] Make the mini player span the full page width.
+6. [x] Remove the excess space to the left of the Zen button and place it next to the keyboard shortcuts.
+7. [x] Improve Zen mode and lyrics full-screen mode: center the lyrics, increase the font size, and add a nicer background.
+8. [x] Fix the Artists page and improve functionality.
+9. [~] Improve dynamic colors:
+   - Animate color transitions smoothly when the song changes instead of switching suddenly.
+   - Use album cover colors for albums rather than the current song’s colors.
+   - Add the appropriate colors to the statistics page.
+   - Add a color picker to the settings page for users to select their preferred colors.
+   - Hence make the scanner write the colors to the database for each song/album
+10. Add pop-up forms that allow details and data to be edited for songs, albums, artists, and other items.
+11. [x] Improve dark mode colors and contrast for better readability and use true black backgrounds instead of dark gray.
+12. [x] The duration played is not being saved on server along with the stats
+
+## New Features
+
+1. Design a homepage/dashboard.
+2. Create reusable song card components for both card and list layouts.
+3. Implement resizable panes that retain their last size after a refresh.
+4. Improve the shuffle algorithm for better randomness.
+5. Enhance the mobile UI/UX.
+6. Use a dedicated API for fetching metadata.
+
+## Plans & Ideas
+
+1. Make a list of ideas for new features and improvements on both backend and frontend.

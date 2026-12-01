@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Player 0 - Modern web-based music player with advanced library management">
+  <title>Player 0</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="main.css">
+</head>
+<body>
+
+  <!-- 
+    ============================================
+    Player 0 - Main Application Structure
+    ============================================
+    
+    Layout: Three-column grid (sidebar | content | now playing)
+    - Left: Navigation sidebar
+    - Center: Dynamic content views (loaded from /views/*.html)
+    - Right: Now playing sidebar (collapsible)
+    
+    Views are loaded dynamically via fetch() and injected into #viewContainer
+  -->
+  
+  <div class="app-container">
+    <!-- ========== Navigation Sidebar ========== -->
+    <nav class="sidebar">
+      <div class="logo">
+        <svg class="logo-icon" viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="10"/>
+          <circle cx="12" cy="12" r="3"/>
+          <path d="M12 2v4M12 18v4M2 12h4M18 12h4"/>
+        </svg>
+        <h1>Player 0</h1>
+      </div>
+      
+      <!-- Navigation Menu -->
+      <div class="nav-menu">
+        <a href="#" class="nav-item active" data-view="library">
+          <span class="material-symbols-rounded icon" aria-hidden="true">library_music</span>
+          <span>Library</span>
+        </a>
+        <a href="#" class="nav-item" data-view="albums">
+          <span class="material-symbols-rounded icon" aria-hidden="true">album</span>
+          <span>Albums</span>
+        </a>
+        <a href="#" class="nav-item" data-view="artists">
+          <span class="material-symbols-rounded icon" aria-hidden="true">person</span>
+          <span>Artists</span>
+        </a>
+        <a href="#" class="nav-item" data-view="playlists">
+          <span class="material-symbols-rounded icon" aria-hidden="true">queue_music</span>
+          <span>Playlists</span>
+        </a>
+        <a href="#" class="nav-item" data-view="stats">
+          <span class="material-symbols-rounded icon" aria-hidden="true">bar_chart</span>
+          <span>Statistics</span>
+        </a>
+        <a href="#" class="nav-item" data-view="settings">
+          <span class="material-symbols-rounded icon" aria-hidden="true">settings</span>
+          <span>Settings</span>
+        </a>
+      </div>
+      
+      <div class="sidebar-footer">
+        <button class="scan-button" id="scanButton">
+          <span class="material-symbols-rounded icon" aria-hidden="true">sync</span>
+          <span>Scan Library</span>
+        </button>
+      </div>
+    </nav>
+    <!-- Bottom nav for mobile -->
+    <nav class="bottom-nav" style="display:none">
+      <div class="nav-menu">
+        <a href="#" class="nav-item active" data-view="library">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 19V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+            <path d="M7 7h10M7 12h10M7 17h6"/>
+          </svg>
+          <span>Library</span>
+        </a>
+
+        <button type="button" class="nav-item nav-item--action" data-action="search" aria-label="Search">
+          <span class="material-symbols-rounded icon" aria-hidden="true">search</span>
+          <span>Search</span>
+        </button>
+
+        <a href="#" class="nav-item" data-view="albums">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"/>
+            <circle cx="12" cy="12" r="3"/>
+          </svg>
+          <span>Albums</span>
+        </a>
+        <a href="#" class="nav-item" data-view="artists">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 2a10 10 0 0 1 10 10 10 10 0 0 1-10 10A10 10 0 0 1 2 12 10 10 0 0 1 12 2z"/>
+            <path d="M9 9h.01M15 9h.01M9 15s1.5 2 3 2 3-2 3-2"/>
+          </svg>
+          <span>Artists</span>
+        </a>
+        <a href="#" class="nav-item" data-view="playlists">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>
+          </svg>
+          <span>Playlists</span>
+        </a>
+        <a href="#" class="nav-item" data-view="stats">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 3v18h18"/>
+            <path d="M7 16V9M12 16V6M17 16v-4"/>
+          </svg>
+          <span>Statistics</span>
+        </a>
+        <a href="#" class="nav-item" data-view="settings">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 21v-7"/>
+            <path d="M4 10V3"/>
+            <path d="M12 21v-9"/>
+            <path d="M12 8V3"/>
+            <path d="M20 21v-5"/>
+            <path d="M20 12V3"/>
+            <path d="M2 14h4"/>
+            <path d="M10 12h4"/>
+            <path d="M18 16h4"/>
+          </svg>
+          <span>Settings</span>
+        </a>
+      </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      <!-- Header with Search -->
+      <header class="header">
+        <div class="search-bar">
+          <input type="text" id="searchInput" placeholder="Search songs, artists, albums..." />
+          <button class="search-button">
+            <span class="material-symbols-rounded" aria-hidden="true">search</span>
+          </button>
+          <button class="icon-button" id="advancedSearchToggle" title="Advanced Search">
+            <span class="material-symbols-rounded" aria-hidden="true">tune</span>
+          </button>
+        </div>
+        <!-- Mini player is moved here on mobile via JS -->
+        <div id="miniPlayerSlot" class="mini-player-slot"></div>
+        <button class="icon-button" id="openZenBtn" title="Zen Mode (Z)" type="button">
+          <span class="material-symbols-rounded" aria-hidden="true">self_improvement</span>
+        </button>
+        <button class="icon-button" id="keyboardShortcutsBtn" title="Keyboard Shortcuts">
+          <span class="material-symbols-rounded" aria-hidden="true">keyboard</span>
+        </button>
+      </header>
+
+      <!-- Advanced Search Panel -->
+      <div class="advanced-search" id="advancedSearch" style="display: none;">
+        <div class="advanced-search-header">
+          <h3>Advanced Search</h3>
+        </div>
+
+        <div class="search-filters search-filters--main">
+          <input type="text" id="filterArtist" placeholder="Artist">
+          <input type="text" id="filterAlbum" placeholder="Album">
+          <input type="text" id="filterGenre" placeholder="Genre">
+          <input type="number" id="filterYear" placeholder="Year">
+          <div class="search-filter-actions">
+            <button id="applyFilters" class="btn-primary" type="button">Apply</button>
+            <button id="clearFilters" class="btn-secondary" type="button">Clear</button>
+          </div>
+        </div>
+
+        <div class="search-filters search-filters--discovery">
+          <button id="discoveryNotPlayed" class="btn-secondary" type="button">Discovery: Not played recently</button>
+          <button id="discoveryLowPlays" class="btn-secondary" type="button">Discovery: Low play count</button>
+        </div>
+      </div>
+
+      <!-- Content Views -->
+      <div class="content-area">
+        <!-- Dynamic content container -->
+        <div id="viewContainer" class="view"></div>
+      </div>
+    </main>
+
+    <!-- Now Playing Sidebar -->
+    <aside class="now-playing-sidebar" id="nowPlayingSidebar">
+      <div class="np-header">
+        <h3>Now Playing</h3>
+        <div class="np-header-actions">
+          <button class="np-icon-btn" id="sleepTimerButton" type="button" aria-label="Sleep timer" title="Sleep timer">
+            <span class="material-symbols-rounded" aria-hidden="true">bedtime</span>
+          </button>
+          <button class="close-sidebar" id="closeSidebar" type="button" aria-label="Close" title="Close">
+            <span class="material-symbols-rounded" aria-hidden="true">close</span>
+          </button>
+        </div>
+      </div>
+      
+      <div class="np-current-song">
+        <img class="np-artwork" id="npArtwork" src="" alt="Album artwork" />
+        <div class="np-song-info">
+          <div class="np-title" id="npTitle">No song playing</div>
+          <div class="np-artist" id="npArtist"></div>
+        </div>
+      </div>
+      
+      <div class="np-controls">
+        <button class="control-btn" id="shuffleButton" title="Shuffle">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24">
+            <path d="M16 3h5v5"/>
+            <path d="M4 20l16-16"/>
+            <path d="M16 21h5v-5"/>
+            <path d="M4 4l6 6"/>
+            <path d="M14 14l6 6"/>
+          </svg>
+        </button>
+        <button class="control-btn" id="prevButton">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="24" height="24">
+            <path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/>
+          </svg>
+        </button>
+        <button class="control-btn control-btn-play" id="playPauseButton">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="32" height="32">
+            <path d="M8 5v14l11-7z"/>
+          </svg>
+        </button>
+        <button class="control-btn" id="nextButton">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="24" height="24" style="transform: rotate(180deg);">
+            <path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/>
+          </svg>
+        </button>
+        <button class="control-btn" id="repeatButton" title="Repeat: Off">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24">
+            <path d="M17 1l4 4-4 4"/>
+            <path d="M3 11V9a4 4 0 0 1 4-4h14"/>
+            <path d="M7 23l-4-4 4-4"/>
+            <path d="M21 13v2a4 4 0 0 1-4 4H3"/>
+          </svg>
+        </button>
+      </div>
+      
+      <div class="np-progress">
+        <div class="progress-time" id="currentTime">0:00</div>
+        <div class="progress-bar">
+          <input type="range" id="progressBar" min="0" max="100" value="0" />
+        </div>
+        <div class="progress-time" id="totalTime">0:00</div>
+      </div>
+      
+      <div class="np-volume">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
+          <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
+        </svg>
+        <input type="range" id="volumeSlider" min="0" max="100" value="100" />
+      </div>
+
+      <div class="np-lyrics" aria-label="Lyrics">
+        <div class="np-lyrics-header">
+          <h4 id="lyricsTitle">Lyrics</h4>
+          <div class="np-lyrics-actions">
+            <button class="np-icon-btn" id="openZenLyricsBtn" type="button" title="Fullscreen Lyrics" aria-label="Fullscreen Lyrics">
+              <span class="material-symbols-rounded" aria-hidden="true">fullscreen</span>
+            </button>
+            <button class="np-icon-btn" id="lyricsCollapseBtn" type="button" title="Collapse lyrics" aria-label="Collapse lyrics">
+              <span class="material-symbols-rounded" aria-hidden="true">expand_more</span>
+            </button>
+            <button class="np-icon-btn" id="lyricsRefreshBtn" type="button" title="Reload lyrics" aria-label="Reload lyrics">
+              <span class="material-symbols-rounded" aria-hidden="true">refresh</span>
+            </button>
+          </div>
+        </div>
+        <div class="np-lyrics-meta" id="lyricsSource"></div>
+        <div class="lyrics-container" id="lyricsContainer">
+          <div class="lyrics-empty">Play a song to load lyrics</div>
+        </div>
+      </div>
+
+      <div class="np-queue">
+        <div class="np-queue-header">
+          <h4>Queue</h4>
+          <div class="np-queue-actions">
+            <button class="np-icon-btn" id="clearQueueButton" type="button" title="Clear upcoming" aria-label="Clear upcoming">Clear</button>
+            <button class="np-icon-btn" id="toggleQueueExpanded" type="button" aria-expanded="false">More</button>
+          </div>
+        </div>
+        <div class="queue-list" id="queueList"></div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Mini Player (when sidebar is closed) -->
+  <div class="mini-player" id="miniPlayer">
+    <div class="mini-progress-bar">
+      <div class="mini-progress-fill" id="miniProgressFill"></div>
+    </div>
+    <img class="mini-artwork" id="miniArtwork" alt="" loading="lazy" decoding="async" />
+    <div class="mini-player-info">
+      <span class="mini-title" id="miniTitle">No song playing</span>
+      <span class="mini-artist" id="miniArtist"></span>
+      <span class="mini-sleep" id="miniSleepTimer" aria-label="Sleep timer" title="Sleep timer"></span>
+    </div>
+    <div class="mini-controls">
+      <button class="mini-btn" id="miniPrev" type="button" aria-label="Previous">
+        <span class="material-symbols-rounded" aria-hidden="true">skip_previous</span>
+      </button>
+      <button class="mini-btn" id="miniPlayPause" type="button" aria-label="Play/Pause">
+        <span class="material-symbols-rounded" aria-hidden="true">play_arrow</span>
+      </button>
+      <button class="mini-btn" id="miniNext" type="button" aria-label="Next">
+        <span class="material-symbols-rounded" aria-hidden="true">skip_next</span>
+      </button>
+      <button class="mini-btn" id="miniQueue" type="button" title="Queue" aria-label="Open queue">
+        <span class="material-symbols-rounded" aria-hidden="true">queue_music</span>
+      </button>
+    </div>
+    <button class="mini-expand" id="expandSidebar" type="button" aria-label="Open player">
+      <span class="material-symbols-rounded" aria-hidden="true">expand_less</span>
+    </button>
+  </div>
+
+  <!-- Sleep Timer Modal -->
+  <div class="modal" id="sleepTimerModal" style="display: none;">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Sleep timer</h3>
+        <button class="modal-close" id="closeSleepTimerModal" type="button" aria-label="Close" title="Close">
+          <span class="material-symbols-rounded" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <label for="sleepTimerMinutes">Minutes</label>
+        <input type="number" id="sleepTimerMinutes" min="1" step="1" placeholder="e.g. 30" />
+        <div class="sleep-timer-presets">
+          <button class="btn-secondary" id="sleepPreset15" type="button">15</button>
+          <button class="btn-secondary" id="sleepPreset30" type="button">30</button>
+          <button class="btn-secondary" id="sleepPreset60" type="button">60</button>
+        </div>
+
+        <div class="sleep-timer-grid">
+          <div class="sleep-timer-row">
+            <input type="checkbox" id="sleepStopAfterTrack" />
+            <label for="sleepStopAfterTrack">Stop after current track (when timer ends)</label>
+          </div>
+          <div class="sleep-timer-row">
+            <input type="checkbox" id="sleepFadeEnabled" />
+            <label for="sleepFadeEnabled">Fade out</label>
+          </div>
+          <div class="sleep-timer-row sleep-timer-row--inline">
+            <label for="sleepFadeSeconds" class="sleep-timer-inline-label">Fade seconds</label>
+            <input type="number" id="sleepFadeSeconds" min="1" max="60" step="1" placeholder="e.g. 10" />
+          </div>
+          <div class="sleep-timer-row sleep-timer-row--inline">
+            <label for="sleepEndAtTime" class="sleep-timer-inline-label">End at</label>
+            <input type="time" id="sleepEndAtTime" />
+            <button class="btn-secondary" id="sleepSetEndAt" type="button">Set</button>
+          </div>
+        </div>
+        <div class="sleep-timer-status" id="sleepTimerStatus"></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" id="cancelSleepTimer" type="button">Cancel timer</button>
+        <button class="btn-primary" id="startSleepTimer" type="button">Start</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal for Create Playlist -->
+  <div class="modal" id="playlistModal" style="display: none;">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Create New Playlist</h3>
+        <button class="modal-close" id="closePlaylistModal" type="button" aria-label="Close" title="Close">
+          <span class="material-symbols-rounded" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <label for="playlistName">Playlist Name</label>
+        <input type="text" id="playlistName" maxlength="100" placeholder="Enter playlist name..." required />
+        <label for="playlistDescription">Description (optional)</label>
+        <textarea id="playlistDescription" maxlength="300" placeholder="Enter description..." rows="3"></textarea>
+        <label for="playlistCoverInput">Cover Image (optional)</label>
+        <input type="file" id="playlistCoverInput" accept="image/*" />
+        <div id="playlistCoverPreview" style="margin-top:8px;"></div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" id="cancelPlaylist">Cancel</button>
+        <button class="btn-primary" id="savePlaylist">Create Playlist</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal for Add to Playlist -->
+  <div class="modal" id="addToPlaylistModal" style="display: none;">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Add to Playlist</h3>
+        <button class="modal-close" id="closeAddToPlaylistModal" type="button" aria-label="Close" title="Close">
+          <span class="material-symbols-rounded" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div id="playlistSelectionList" class="playlist-selection-list">
+        </div>
+        <button class="btn-secondary" id="createNewPlaylistFromAdd" style="width: 100%; margin-top: 12px;">+ Create New Playlist</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal for BPM Tagging -->
+  <div class="modal" id="bpmTagModal" style="display: none;">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Edit BPM</h3>
+        <button class="modal-close" id="closeBpmTagModal" type="button" aria-label="Close" title="Close">
+          <span class="material-symbols-rounded" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div id="bpmTagSongLabel" style="margin: 0 0 10px 0; color: var(--text-secondary); font-size: 13px;"></div>
+        <label for="bpmTagValue">BPM</label>
+        <input type="number" id="bpmTagValue" min="30" max="300" step="1" placeholder="e.g. 128" inputmode="numeric" />
+        <div style="margin-top: 10px; color: var(--text-secondary); font-size: 12px;">
+          Tip: leave blank to clear.
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary" id="cancelBpmTag" type="button">Cancel</button>
+        <button class="btn-primary" id="saveBpmTag" type="button">Save</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Zen Mode Fullscreen Overlay -->
+  <div class="zen-overlay" id="zenOverlay" style="display: none;">
+    <div class="zen-topbar">
+      <div class="zen-badge">ZEN MODE</div>
+      <div class="zen-actions">
+        <button class="zen-btn" id="zenToggleViewBtn" type="button">
+          <span class="material-symbols-rounded" aria-hidden="true">lyrics</span>
+          <span class="zen-btn-label">Lyrics View</span>
+        </button>
+        <button class="zen-btn zen-btn-close" id="closeZenBtn" type="button" aria-label="Exit Zen Mode">
+          <span class="material-symbols-rounded" aria-hidden="true">close</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Zen Player View -->
+    <div class="zen-view-content" id="zenPlayerSection">
+      <div class="zen-art-wrap">
+        <img id="zenCover" class="zen-cover" src="" alt="Album artwork" />
+      </div>
+      <div class="zen-info">
+        <h1 class="zen-title" id="zenTitle">No song playing</h1>
+        <p class="zen-artist" id="zenArtist"></p>
+        <p class="zen-album" id="zenAlbum"></p>
+      </div>
+
+      <div class="zen-progress-wrap">
+        <span class="zen-time" id="zenCurrentTime">0:00</span>
+        <div class="zen-progress-bar">
+          <input type="range" id="zenProgressBar" min="0" max="100" value="0" />
+        </div>
+        <span class="zen-time" id="zenTotalTime">0:00</span>
+      </div>
+
+      <div class="zen-controls">
+        <button class="zen-ctrl-btn" id="zenPrevBtn" type="button" aria-label="Previous">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="28" height="28"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
+        </button>
+        <button class="zen-ctrl-btn zen-ctrl-btn--play" id="zenPlayPauseBtn" type="button" aria-label="Play/Pause">
+          <span class="material-symbols-rounded" aria-hidden="true">play_arrow</span>
+        </button>
+        <button class="zen-ctrl-btn" id="zenNextBtn" type="button" aria-label="Next">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="28" height="28" style="transform: rotate(180deg);"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Zen Fullscreen Lyrics View -->
+    <div class="zen-view-content zen-view-content--lyrics" id="zenLyricsSection" style="display: none;">
+      <div class="zen-lyrics-header">
+        <h2 id="zenLyricsTitle">Lyrics</h2>
+        <div class="zen-lyrics-source" id="zenLyricsSource"></div>
+      </div>
+      <div class="zen-lyrics-container" id="zenLyricsContainer"></div>
+    </div>
+  </div>
+
+  <!-- Modal for Keyboard Shortcuts -->
+  <div class="modal" id="keyboardShortcutsModal" style="display: none;">
+    <div class="modal-content shortcuts-modal">
+      <div class="modal-header">
+        <h3>Keyboard Shortcuts</h3>
+        <button class="modal-close" id="closeShortcutsModal" type="button" aria-label="Close" title="Close">
+          <span class="material-symbols-rounded" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="shortcuts-list">
+          <div class="shortcut-item"><code>Space</code> <span class="shortcut-desc">Play / Pause</span></div>
+          <div class="shortcut-item"><code>Z</code> <span class="shortcut-desc">Toggle Zen Mode</span></div>
+          <div class="shortcut-item"><code>→</code> <span class="shortcut-desc">Next Track</span></div>
+          <div class="shortcut-item"><code>←</code> <span class="shortcut-desc">Previous Track</span></div>
+          <div class="shortcut-item"><code>S</code> <span class="shortcut-desc">Toggle Shuffle</span></div>
+          <div class="shortcut-item"><code>R</code> <span class="shortcut-desc">Cycle Repeat</span></div>
+          <div class="shortcut-item"><code>↑</code> <span class="shortcut-desc">Volume Up</span></div>
+          <div class="shortcut-item"><code>↓</code> <span class="shortcut-desc">Volume Down</span></div>
+          <div class="shortcut-item"><code>Ctrl/⌘ K</code> <span class="shortcut-desc">Focus Search</span></div>
+          <div class="shortcut-item"><code>Ctrl/⌘ P</code> <span class="shortcut-desc">Show Shortcuts</span></div>
+          <div class="shortcut-item"><code>Esc</code> <span class="shortcut-desc">Close Modal / Zen Mode</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal for Statistics Lists (used when a stat doesn't have a dedicated page) -->
+  <div class="modal" id="statsListModal" style="display: none;">
+    <div class="modal-content shortcuts-modal">
+      <div class="modal-header">
+        <h3 id="statsListModalTitle">Statistics</h3>
+        <button class="modal-close" id="closeStatsListModal" type="button" aria-label="Close" title="Close">
+          <span class="material-symbols-rounded" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="stats-list" id="statsListModalBody"></div>
+      </div>
+    </div>
+  </div>
+
+  <audio id="audioPlayer"></audio>
+  
+  <script src="app.js" defer type="module"></script>
+</body>
+</html>
